@@ -7,10 +7,14 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: intel-macos-wheel
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: macos-15-intel
-    timeout-minutes: 180
+    timeout-minutes: 360
     env:
       MACOSX_DEPLOYMENT_TARGET: "13.0"
       CARGO_BUILD_JOBS: "2"
